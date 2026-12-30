@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dewitt.cassidyshield"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="35" />
+    <!-- INTERNET: download blocklists + forward allowed DNS queries
+         to the chosen upstream resolver. Matching is local; only
+         allowed DNS questions leave the phone, to the resolver
+         Chris picks. RECEIVE_BOOT_COMPLETED: persisted daily
+         list-update job. FOREGROUND_SERVICE/POST_NOTIFICATIONS:
+         the running-shield notification. No other permissions. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".ShieldVpnService" android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="specialUse">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Local VPN DNS ad and tracker blocking" />
+        </service>
+        <service android:name=".UpdateJob" android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>
