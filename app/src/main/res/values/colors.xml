@@ -1,0 +1,14 @@
+<resources>
+    <color name="bg">#0d1520</color>
+    <color name="panel">#16222f</color>
+    <color name="panel_light">#1e2f42</color>
+    <color name="text_primary">#f2f7fc</color>
+    <color name="text_secondary">#9fb4c8</color>
+    <color name="accent">#38bdf8</color>
+    <color name="accent_dark">#075985</color>
+    <color name="warn">#ffb454</color>
+    <color name="warn_dark">#6b4a1e</color>
+    <color name="danger">#ff7a6b</color>
+    <color name="neutral_chip">#33475e</color>
+    <color name="ic_launcher_background">#16222f</color>
+</resources>
